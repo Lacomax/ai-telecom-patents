@@ -5,3 +5,5 @@ __pycache__/
 .env
 # Raw answers of the endpoint: large, and they contain names of persons
 cache/
+# Lists of single applications and applicant names from PATSTAT: not published
+private/

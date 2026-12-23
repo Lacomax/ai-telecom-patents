@@ -93,3 +93,15 @@ SELECT publn_year,
        round(100.0 * sum(value) FILTER (item = 'US') / sum(value), 1) AS united_states
 FROM patstat_totals WHERE question = 'country' AND telecom = 1 AND publn_year BETWEEN 2019 AND 2025
 GROUP BY 1 ORDER BY 1;
+
+-- name: overlap
+-- PATSTAT AI applications whose first publication carried no AI symbol in the open data.
+SELECT round(100.0 * (1 - sum(ai_at_first_publication) / sum(patstat_ai)), 1) AS missing_pct,
+       round(100.0 * (1 - sum(ai_at_first_publication) FILTER (has_later_search_report = 1)
+             / sum(patstat_ai) FILTER (has_later_search_report = 1)), 1) AS missing_with_report_pct
+FROM read_csv('data/patstat_overlap.csv');
+
+-- name: two_companies
+SELECT round(100.0 * sum(weight) FILTER (applicant_group IN ('Ericsson', 'Nokia')) / sum(weight), 1) AS ericsson_nokia_pct
+FROM applications JOIN applicants USING (appln_id)
+WHERE is_telecom AND publn_year >= 2022 AND country IN ('SE', 'FI');

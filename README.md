@@ -14,10 +14,10 @@ Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the int
 
 | Finding | Evidence | Decision |
 |---|---|---|
-| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019) | Clearer guidance for applicants; check a sample of refusals |
+| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019; 2,601 early cases, other software fields not separated yet) | Clearer guidance for applicants; check a sample of refusals |
 | **AI needs specialists** | 2.3 times as many applications as in 2020, other fields +8%; 14,296 pending, but only 2.3% of all pending cases | Train examiners who already know the technical field |
-| **Part of the AI work is not visible at the start** | 15% had no AI symbol at first publication | Test an automatic AI check when applications arrive |
-| **Europe depends on two countries** | In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Follow it every year, study the causes |
+| **Forecasts from published data miss part of AI** | 15% of the AI applications in PATSTAT had no AI symbol in the open data of their first publication | Check whether internal forecasts have the same gap |
+| **Europe depends on two companies** | Ericsson and Nokia hold 95% of what Sweden and Finland file. In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Follow it every year, study the causes |
 
 **Not only an AI problem:** fewer applications are granted within three years in other fields too.
 The dashboard also has a calculation of the examiners needed. Its closing rate is an example
@@ -106,5 +106,7 @@ python -m patent_demo.names
 
 Data: Linked open EP data, European Patent Office, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 read on 23 December 2026, filtered and aggregated. Totals per year, status and country: PATSTAT Global
-and EP Register, European Patent Office, own queries. Private project, not a publication of the EPO.
+and EP Register, European Patent Office, own queries. This product contains data sourced from
+EPO PATSTAT data, © European Patent Organisation, [www.epo.org](https://www.epo.org).
+Private project, not a publication of the EPO.
 Code: MIT, see [LICENSE](LICENSE).

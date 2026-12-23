@@ -105,3 +105,13 @@ def test_register_totals_match_the_yearly_check(con):
 def test_outcomes_add_up_to_100(results):
     for r in results["outcomes"]:
         assert abs(r["granted_pct"] + r["refused_pct"] + r["withdrawn_pct"] - 100) < 0.2
+
+
+def test_overlap_matches_the_yearly_totals(con):
+    total, seen = con.execute("SELECT sum(patstat_ai), sum(ai_at_first_publication) FROM read_csv('data/patstat_overlap.csv')").fetchone()
+    assert total == con.execute("SELECT sum(ai_applications) FROM read_csv('data/patstat_yearly.csv')").fetchone()[0]
+    assert seen <= con.execute("SELECT count(*) FROM applications").fetchone()[0]
+
+
+def test_europe_has_40_member_states(con):
+    assert con.execute("SELECT count(DISTINCT country) FROM epc").fetchone()[0] == 40
