@@ -92,5 +92,5 @@ python -m patent_demo.names
 
 Data: Linked open EP data, European Patent Office, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 read on 23 December 2026, filtered and aggregated. Yearly totals for the cross-check: PATSTAT Global,
-European Patent Office, own query. Private project, not a publication of the EPO.
+European Patent Office, own query. This product contains data sourced from EPO PATSTAT data, © European Patent Organisation, [www.epo.org](https://www.epo.org). Private project, not a publication of the EPO.
 Code: MIT, see [LICENSE](LICENSE).
