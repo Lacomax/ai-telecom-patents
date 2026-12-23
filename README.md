@@ -17,7 +17,7 @@ Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the int
 | **Europe depends on two companies** | Ericsson and Nokia hold 95% of what Sweden and Finland file. In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Why do other European countries file so little here? |
 | **AI grows much faster than other fields** | 2.3 times as many applications as in 2020, other fields +8%; 14,296 pending, but only 2.3% of all pending cases | Will there be enough AI knowledge in the fields where AI arrives? |
 | **Forecasts from published data miss part of AI** | 15% of the AI applications in PATSTAT had no AI symbol in the open data of their first publication | Do internal forecasts have the same gap? |
-| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019; 2,601 early cases, other software fields not separated yet) | Is AI refused more often than other software, and why? |
+| **Refusals are a software question, not only an AI one** | Outside communication 19.9% of decided AI applications were refused and 15.6% of other software, against 2.0% in all other fields. Inside communication 7.8% and 8.9% (published 2015 to 2019) | Do software and AI succeed more often in communication because they solve a clearly technical problem? |
 
 **Not only an AI problem:** fewer applications are granted within three years in other fields too.
 

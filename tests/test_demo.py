@@ -115,3 +115,9 @@ def test_overlap_matches_the_yearly_totals(con):
 
 def test_europe_has_40_member_states(con):
     assert con.execute("SELECT count(DISTINCT country) FROM epc").fetchone()[0] == 40
+
+
+def test_software_table_matches_the_register_totals(con):
+    a = con.execute("SELECT ai, sum(value) FROM read_csv('data/patstat_software.csv') GROUP BY 1 ORDER BY 1").fetchall()
+    b = con.execute("SELECT ai, sum(n) FROM register_status WHERE publn_year <= 2021 AND status IS NOT NULL GROUP BY 1 ORDER BY 1").fetchall()
+    assert [(int(x), int(y)) for x, y in a] == [(int(x), int(y)) for x, y in b]

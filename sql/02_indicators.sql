@@ -62,12 +62,22 @@ WHERE is_telecom GROUP BY 1 ORDER BY 1;
 
 -- name: outcomes
 -- Published 2015 to 2019: at least 95% of each field is decided or closed.
+-- Software means G06F, G06K, G06Q, G06T or G06V. It is the fair comparison for AI.
+WITH s AS (
+  SELECT CASE WHEN ai = 1 AND telecom = 1 THEN 'AI in communication'
+              WHEN ai = 1 THEN 'AI elsewhere'
+              WHEN software = 1 AND telecom = 1 THEN 'Software in communication'
+              WHEN software = 1 THEN 'Software elsewhere'
+              ELSE 'All other fields' END AS field,
+         CASE WHEN status IN (12, 14, 15, 16) THEN 'pending' WHEN status IN (9, 10) THEN 'withdrawn'
+              WHEN status = 11 THEN 'refused' WHEN status BETWEEN 1 AND 8 THEN 'granted' END AS outcome, value AS n
+  FROM read_csv('data/patstat_software.csv') WHERE publn_year <= 2019)
 SELECT field, sum(n) AS applications,
        round(100.0 * sum(n) FILTER (outcome = 'granted') / sum(n) FILTER (outcome <> 'pending'), 1) AS granted_pct,
        round(100.0 * sum(n) FILTER (outcome = 'refused') / sum(n) FILTER (outcome <> 'pending'), 1) AS refused_pct,
        round(100.0 * sum(n) FILTER (outcome = 'withdrawn') / sum(n) FILTER (outcome <> 'pending'), 1) AS withdrawn_pct,
        round(100.0 * sum(n) FILTER (outcome = 'pending') / sum(n), 1) AS pending_pct
-FROM register_status WHERE publn_year <= 2019 GROUP BY 1 ORDER BY refused_pct DESC;
+FROM s GROUP BY 1 ORDER BY refused_pct DESC;
 
 -- name: pending
 SELECT ai, sum(n) FILTER (outcome = 'pending') AS pending,
