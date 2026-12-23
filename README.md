@@ -4,24 +4,22 @@ A small, complete patent analysis: from the EPO's open data to indicators in SQL
 and an interactive dashboard, regenerated with two commands.
 
 **Question.** What does the growth of artificial intelligence mean for the European Patent
-Office, and what should a manager decide? The detail looks at one field: communication technology.
+Office, and which questions should be checked first? The detail looks at one field: communication technology.
 
 ![Dashboard](reports/dashboard.png)
 
 Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the interactive version.
 
-## What needs a decision
+## Four questions behind the growth
 
-| Finding | Evidence | Decision |
+| Finding | Evidence | Question to check |
 |---|---|---|
-| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019; 2,601 early cases, other software fields not separated yet) | Clearer guidance for applicants; check a sample of refusals |
-| **AI needs specialists** | 2.3 times as many applications as in 2020, other fields +8%; 14,296 pending, but only 2.3% of all pending cases | Train examiners who already know the technical field |
-| **Forecasts from published data miss part of AI** | 15% of the AI applications in PATSTAT had no AI symbol in the open data of their first publication | Check whether internal forecasts have the same gap |
-| **Europe depends on two companies** | Ericsson and Nokia hold 95% of what Sweden and Finland file. In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Follow it every year, study the causes |
+| **Europe depends on two companies** | Ericsson and Nokia hold 95% of what Sweden and Finland file. In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Why do other European countries file so little here? |
+| **AI grows much faster than other fields** | 2.3 times as many applications as in 2020, other fields +8%; 14,296 pending, but only 2.3% of all pending cases | Will there be enough AI knowledge in the fields where AI arrives? |
+| **Forecasts from published data miss part of AI** | 15% of the AI applications in PATSTAT had no AI symbol in the open data of their first publication | Do internal forecasts have the same gap? |
+| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019; 2,601 early cases, other software fields not separated yet) | Is AI refused more often than other software, and why? |
 
 **Not only an AI problem:** fewer applications are granted within three years in other fields too.
-The dashboard also has a calculation of the examiners needed. Its closing rate is an example
-value, not an EPO figure.
 
 ## Detail: AI in communication
 

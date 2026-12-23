@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI at the EPO: what needs a decision</title>
+<title>AI at the EPO: four questions behind the growth</title>
 <style>
 :root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.1);--s1:#257de0;--s2:#f47230;--s3:#00b894}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--s3:#00a888}}
@@ -44,22 +44,15 @@ footer{margin-top:24px;color:var(--ink2);font-size:13px}
 .alert h2{margin:0 0 8px}.alert p{margin:0 0 8px;font-size:14px}
 .alert .do{border-top:1px solid var(--grid);padding-top:8px;margin:12px 0 0}
 .part{font-size:20px;margin:40px 0 4px}
-.sim{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.sim label{display:block;font-size:14px;margin:0 0 14px}.sim output{float:right;font-weight:600;font-variant-numeric:tabular-nums}
-.sim input{width:100%;accent-color:var(--s1);margin-top:6px}
-.sim .out b{display:block;font-size:30px;line-height:1.2;font-weight:600}.sim .out p{font-size:14px;color:var(--ink2)}
-@media (max-width:720px){.alerts,.sim{grid-template-columns:1fr}.tiles,.grid{grid-template-columns:1fr}h1{font-size:24px}}
+@media (max-width:720px){.alerts{grid-template-columns:1fr}.tiles,.grid{grid-template-columns:1fr}h1{font-size:24px}}
 </style>
 </head>
 <body>
 <main>
-<h1>AI at the European Patent Office: what needs a decision</h1>
-<p>Four findings a manager could act on, one that is not only an AI problem, and the detail behind them. European patent applications published January 2015 to August 2026.</p>
+<h1>AI at the European Patent Office: four questions behind the growth</h1>
+<p>Four findings that need an explanation, one that is not only about AI, and the detail behind them. European patent applications published January 2015 to August 2026.</p>
 <section class="alerts" id="alerts"></section>
 <section class="grid" id="decide"></section>
-<section class="card" style="margin-top:16px"><h2>How many examiners would AI need?</h2>
-<p class="sub">A calculation with your own assumptions, over the next five years. It starts from the 2025 inflow and today's pending applications</p>
-<div class="sim"><div id="inputs"></div><div class="out" id="out"></div></div></section>
 <h2 class="part">Detail: AI in communication technology</h2>
 <p class="sub">Symbols of the first publication, from linked open EP data, unless PATSTAT is named</p>
 <section class="tiles" id="tiles"></section>
@@ -116,26 +109,20 @@ function bars(p,rows,W,L,series,max,fmt){const bh=series.length>1?12:16,rh=serie
 const pct=v=>v+'%',nf=v=>Math.round(v).toLocaleString('en');
 const ai=D.pending.find(r=>r.ai===1),no=D.pending.find(r=>r.ai===0),O=f=>D.outcomes.find(r=>r.field===f),RG=D.regions,OV=D.overlap[0],r0=RG[0],r1=RG.at(-1);
 const grow=(ai.published_2025/ai.published_2020).toFixed(1),growNo=Math.round(100*(no.published_2025/no.published_2020-1));
-[[pct(O('Other AI').refused_pct),'AI applications are often refused',`of decided AI applications outside communication were refused, against ${pct(O('All other fields').refused_pct)} in all other fields (published 2015 to 2019). In communication, AI does better: ${pct(O('AI and communication').refused_pct)}. A likely reason is that mathematical methods as such cannot be patented, but the data does not show the reason. These are ${nf(O('Other AI').applications)} early cases, and other software fields are not separated yet.`,'Give applicants clearer guidance on AI before they file, and check a sample of refusals for the main reason.'],
- [`×${grow}`,'AI needs specialists, not more staff everywhere',`AI applications published in 2025 against 2020; all other fields grew ${growNo}%. ${nf(ai.pending)} AI applications are pending, and for ${Math.round(100*ai.examination_not_started/ai.pending)}% examination has not started (${Math.round(100*no.examination_not_started/no.pending)}% in other fields). They are only ${(100*ai.pending/(ai.pending+no.pending)).toFixed(1)}% of all pending cases.`,'Start training examiners in AI now, first those who already know the technical field.'],
+[[`${Math.round(r0.rest_of_europe)}% → ${Math.round(r1.rest_of_europe)}%`,'Europe depends on two companies',`share of Europe without Sweden and Finland in AI and communication, ${r0.publn_year} to ${r1.publn_year}. In the same time China went from ${Math.round(r0.china)}% to ${Math.round(r1.china)}% and South Korea from ${Math.round(r0.south_korea)}% to ${Math.round(r1.south_korea)}%. Ericsson and Nokia hold ${Math.round(D.two_companies[0].ericsson_nokia_pct)}% of what Sweden and Finland file.`,'Why do other European countries file so little in this field, and is the gap still growing?'],
+ [`×${grow}`,'AI grows much faster than other fields',`AI applications published in 2025 against 2020; all other fields grew ${growNo}%. ${nf(ai.pending)} AI applications are pending, and for ${Math.round(100*ai.examination_not_started/ai.pending)}% examination has not started (${Math.round(100*no.examination_not_started/no.pending)}% in other fields). They are only ${(100*ai.pending/(ai.pending+no.pending)).toFixed(1)}% of all pending cases.`,'Will there be enough AI knowledge in the technical fields where AI arrives?'],
  [Math.round(OV.missing_pct)+'%','Forecasts from published data miss part of AI',`of the AI applications in PATSTAT had no AI symbol in the open data of their first publication. Among international applications with a later search report it is ${Math.round(OV.missing_with_report_pct)}%. Anyone who counts on the publication day sees too little AI.`,'Do the internal forecasts have the same gap, and does it affect which team gets a case?'],
- [`${Math.round(r0.rest_of_europe)}% → ${Math.round(r1.rest_of_europe)}%`,'Europe depends on two companies',`share of Europe without Sweden and Finland in AI and communication, ${r0.publn_year} to ${r1.publn_year}. In the same time China went from ${Math.round(r0.china)}% to ${Math.round(r1.china)}% and South Korea from ${Math.round(r0.south_korea)}% to ${Math.round(r1.south_korea)}%. Ericsson and Nokia hold ${Math.round(D.two_companies[0].ericsson_nokia_pct)}% of what Sweden and Finland file.`,'Follow this indicator every year and study why other European countries file so little.']]
- .forEach(([n,h,t,d])=>{const c=el('article',{class:'card alert'});c.append(el('h2',{},h),el('b',{class:'n'},n),el('p',{},t));const q=el('p',{class:'do'});q.append(el('b',{},'Decision: '),document.createTextNode(d));c.append(q);document.getElementById('alerts').append(c)});
-let m=card('AI is refused far more often than other fields','Share of decided applications that were refused. Published 2015 to 2019',false,['Field','Granted','Refused','Withdrawn'],D.outcomes.map(r=>[r.field,pct(r.granted_pct),pct(r.refused_pct),pct(r.withdrawn_pct)]));
-bars(m,D.outcomes.map(r=>({l:r.field,v:r.refused_pct,tip:[[css('s1'),pct(r.refused_pct),'refused'],[null,pct(r.granted_pct),'granted'],[null,pct(r.withdrawn_pct),'withdrawn']]})),480,164,[{k:'v',c:css('s1')}],22,pct);
-m=card('European strength rests on Sweden and Finland','Share of AI and communication by country of the applicant (PATSTAT)',false,['Year','Sweden and Finland','Rest of Europe','China','South Korea','United States'],RG.map(r=>[r.publn_year,...['sweden_finland','rest_of_europe','china','south_korea','united_states'].map(k=>pct(r[k]))]));
+ [pct(O('Other AI').refused_pct),'AI applications are often refused',`of decided AI applications outside communication were refused, against ${pct(O('All other fields').refused_pct)} in all other fields (published 2015 to 2019). In communication, AI does better: ${pct(O('AI and communication').refused_pct)}. A likely reason is that mathematical methods as such cannot be patented, but the data does not show the reason. These are ${nf(O('Other AI').applications)} early cases, and other software fields are not separated yet.`,'Is AI refused more often than other software, and what is the main reason?']]
+ .forEach(([n,h,t,d])=>{const c=el('article',{class:'card alert'});c.append(el('h2',{},h),el('b',{class:'n'},n),el('p',{},t));const q=el('p',{class:'do'});q.append(el('b',{},'Question to check: '),document.createTextNode(d));c.append(q);document.getElementById('alerts').append(c)});
+let m=card('European strength rests on Sweden and Finland','Share of AI and communication by country of the applicant (PATSTAT)',false,['Year','Sweden and Finland','Rest of Europe','China','South Korea','United States'],RG.map(r=>[r.publn_year,...['sweden_finland','rest_of_europe','china','south_korea','united_states'].map(k=>pct(r[k]))]));
 const RS=[['rest_of_europe','Rest of Europe','s1'],['china','China','s2'],['sweden_finland','Sweden and Finland','s3']];legend(m,RS.map(x=>[css(x[2]),x[1]]),true);
 lines(m,RG.map(r=>r.publn_year),RS.map(x=>({n:x[1],c:css(x[2]),v:RG.map(r=>r[x[0]])})),480,25,5,pct);
+m=card('AI is refused far more often than other fields','Share of decided applications that were refused. Published 2015 to 2019',false,['Field','Granted','Refused','Withdrawn'],D.outcomes.map(r=>[r.field,pct(r.granted_pct),pct(r.refused_pct),pct(r.withdrawn_pct)]));
+bars(m,D.outcomes.map(r=>({l:r.field,v:r.refused_pct,tip:[[css('s1'),pct(r.refused_pct),'refused'],[null,pct(r.granted_pct),'granted'],[null,pct(r.withdrawn_pct),'withdrawn']]})),480,164,[{k:'v',c:css('s1')}],22,pct);
 const SF=[['All other fields','s1'],['Communication without AI','s2'],['AI and communication','s3']],sx=[...new Set(D.speed.map(r=>r.publn_year))],sp=f=>D.speed.filter(r=>r.field===f).map(r=>r.granted_36m_pct);
 m=card('Not only an AI problem: grants have slowed down in other fields too',`Share of applications granted within three years, by year of first publication. AI outside communication was always slow: ${pct(sp('Other AI').at(-1))} in ${sx.at(-1)}. A solution only for AI would miss part of the cause`,true,['Year',...SF.map(x=>x[0]),'Other AI'],sx.map((y,i)=>[y,...SF.map(x=>pct(sp(x[0])[i])),pct(sp('Other AI')[i])]));
 legend(m,SF.map(x=>[css(x[1]),x[0]]),true);
 lines(m,sx,SF.map(x=>({n:x[0],c:css(x[1]),v:sp(x[0]),dy:x[1]==='s1'?6:x[1]==='s2'?-4:0})),innerWidth<720?480:1000,60,20,pct);
-const SI=[['g','Growth of AI applications per year',0,30,12,'%'],['t','Pending work you accept, in years of inflow',1,5,3,' years'],['p','Cases closed per examiner and year',20,150,80,'']],V={};
-const calc=()=>{const g=1+V.g/100;let inflow=ai.published_2025,sum=0;for(let i=0;i<5;i++){inflow*=g;sum+=inflow}
-  const need=Math.max(0,(ai.pending+sum-V.t*inflow)/5),o=document.getElementById('out');
-  o.replaceChildren(el('b',{},nf(need/V.p)+' examiners'),el('p',{},`working only on AI, to close ${nf(need)} cases a year`),el('p',{},`AI applications in year five: ${nf(inflow)}. Pending then: ${nf(V.t*inflow)}, against ${nf(ai.pending)} today.`),
-  el('p',{},'The closing rate is an example value, not an EPO figure. Withdrawn cases count as closed. Replace it with internal data before using the result.'))};
-SI.forEach(([k,l,a,b,v,u])=>{V[k]=v;const L=el('label',{},l),o=el('output',{},v+u),i=el('input',{type:'range',min:a,max:b,step:k==='t'?.5:1,value:v});i.addEventListener('input',()=>{V[k]=+i.value;o.textContent=i.value+u;calc()});L.append(o,i);document.getElementById('inputs').append(L)});calc();
 BOX='cards';
 const Y=D.yearly,y25=Y.find(r=>r.publn_year===2025),[p25,p26]=D.same_period;
 const net=D.topics.filter(r=>r.topic.startsWith('Network')),n22=net[0],n26=net.at(-1);
