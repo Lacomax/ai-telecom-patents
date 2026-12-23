@@ -1,5 +1,5 @@
 -- PATSTAT Global, applicants in AI and communication, fractional counting on
--- the standardised name (psn_name). NOT RUN YET. Compare with
+-- the standardised name (psn_name). Run on 23 December 2026. Compare with
 -- reports/applicants.csv, where the names are harmonised by own rules.
 WITH scope AS (
   SELECT p.appln_id, MIN(p.publn_date) AS publn_date

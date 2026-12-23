@@ -76,3 +76,16 @@ def test_reports_match_the_data(results):
     with open(ROOT / "reports/yearly.csv", encoding="utf-8", newline="") as f:
         stored = list(csv.DictReader(f))
     assert [{k: str(v) for k, v in r.items()} for r in results["yearly"]] == stored
+
+
+def test_patstat_covers_at_least_the_open_data(results):
+    rows = results["patstat_check"]
+    assert len(rows) == 12
+    for r in rows:
+        assert r["patstat_ai"] >= r["open_ai"] and r["patstat_telecom"] >= r["open_telecom"]
+
+
+def test_both_sources_have_the_low_point_in_2022(results):
+    for src in ("open", "patstat"):
+        low = min(results["patstat_check"], key=lambda r: r[f"{src}_telecom"] / r[f"{src}_ai"])
+        assert low["publn_year"] == 2022

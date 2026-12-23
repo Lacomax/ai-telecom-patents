@@ -49,8 +49,8 @@ footer{margin-top:24px;color:var(--ink2);font-size:13px}
 <section class="tiles" id="tiles"></section>
 <section class="grid" id="cards"></section>
 <footer>
-<p><b>Definitions.</b> AI means IPC group G06N without quantum computing (G06N 10). It covers the core of AI, not every use of it. Communication means IPC subclasses H04B, H04J, H04L, H04M, H04Q and H04W. An application counts once, on its first publication (A1 or A2). Applicants and countries are counted fractionally.</p>
-<p><b>Source.</b> Linked open EP data, European Patent Office, CC BY 4.0, read on 23 December 2026. Own processing. The source holds no IPC symbols for publications after 9 September 2026, so 2026 ends in August. This is a private project and not a publication of the EPO.</p>
+<p><b>Definitions.</b> AI means IPC group G06N without quantum computing (G06N 10). It covers the core of AI, not every use of it. Communication means IPC subclasses H04B, H04J, H04L, H04M, H04Q and H04W. An application counts once, on its first publication (A1 or A2), with the symbols of that day. Applicants and countries are counted fractionally.</p>
+<p><b>Source.</b> Linked open EP data, European Patent Office, CC BY 4.0, read on 23 December 2026. PATSTAT Global, run on the EPO's Technology Intelligence Platform on the same day. Own processing. The open data holds no IPC symbols for publications after 9 September 2026, so 2026 ends in August. This is a private project and not a publication of the EPO.</p>
 </footer>
 </main>
 <div id="tip" role="status"></div>
@@ -88,7 +88,7 @@ function lines(p,xs,series,W,max,step,fmt){const f=frame(p,W,240,max,step,fmt),b
   xs.forEach((x,i)=>{if(W>450||i%2===xs.length%2-1||xs.length<7||i===xs.length-1)S(f.s,'text',{x:X(i),y:236,'text-anchor':'middle'},yr(x))});
   const c=S(f.s,'line',{y1:f.T,y2:f.y(0),stroke:css('axis'),visibility:'hidden'});
   series.forEach(q=>{S(f.s,'path',{d:q.v.map((v,i)=>(i?'L':'M')+X(i)+','+f.y(v)).join(''),fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
-    const n=xs.length-1;S(f.s,'circle',{cx:X(n),cy:f.y(q.v[n]),r:4.5,fill:q.c,stroke:css('surface'),'stroke-width':2});S(f.s,'text',{class:'v',x:X(n)+9,y:f.y(q.v[n])+4},fmt(q.v[n]))});
+    const n=xs.length-1;S(f.s,'circle',{cx:X(n),cy:f.y(q.v[n]),r:4.5,fill:q.c,stroke:css('surface'),'stroke-width':2});S(f.s,'text',{class:'v',x:X(n)+9,y:f.y(q.v[n])+4+(q.dy||0)},fmt(q.v[n]))});
   xs.forEach((x,i)=>{const h=S(f.s,'rect',{class:'hit',x:X(i)-b/2,y:f.T,width:b,height:240-f.T});hover(h,yr(x),series.map(q=>[q.c,fmt(q.v[i]),q.n]));
     for(const e of ['pointerenter','focus'])h.addEventListener(e,()=>{c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible')});
     for(const e of ['pointerleave','blur'])h.addEventListener(e,()=>c.setAttribute('visibility','hidden'))})}
@@ -107,9 +107,10 @@ let p=card('AI applications in communication grew almost twentyfold in ten years
 columns(p,Y.map(r=>({l:yr(r.publn_year),v:r.ai_telecom,t:r.ai_telecom,partial:r.publn_year===2026,ai:r.ai_applications})),innerWidth<720?480:1000,600,200,r=>[[css('s1'),String(r.v),'AI and communication'],[null,r.ai.toLocaleString('en'),'AI in total']],r=>[2015,2025].includes(+r.l)||r.partial);
 p=card('AI as a whole keeps growing','AI applications per 1,000 EP applications published',false,['Year','Per 1,000'],Y.map(r=>[yr(r.publn_year),r.ai_per_1000]));
 lines(p,Y.map(r=>r.publn_year),[{n:'per 1,000 EP applications',c:css('s1'),v:Y.map(r=>r.ai_per_1000)}],480,30,10,v=>v);
-p=card('Communication lost weight until 2022 and won it back','Share of AI applications that also concern communication',false,['Year','Share'],Y.map(r=>[yr(r.publn_year),pct(r.telecom_share_pct)]));
-lines(p,Y.map(r=>r.publn_year),[{n:'of AI applications',c:css('s1'),v:Y.map(r=>r.telecom_share_pct)}],480,20,5,pct);
-p=card('Network equipment and handset makers lead','AI and communication, 2022 to August 2026, applications counted fractionally',false,['Applicant','2022 to 2023','2024 to 2026*','Total'],D.applicants.map(r=>[r.applicant_group,r.y2022_2023,r.y2024_2026,r.applications]));
+p=card('Communication lost weight until 2022 and won it back','Share of AI applications that also concern communication. PATSTAT adds AI codes given after the first publication, so its 2026 is not complete yet',false,['Year','At first publication','PATSTAT'],D.patstat_check.map(r=>[yr(r.publn_year),pct(r.open_share_pct),pct(r.patstat_share_pct)]));
+legend(p,[[css('s1'),'At first publication (this study)'],[css('s2'),'PATSTAT Global']],true);
+lines(p,Y.map(r=>r.publn_year),[{n:'at first publication',c:css('s1'),dy:5,v:Y.map(r=>r.telecom_share_pct)},{n:'in PATSTAT',c:css('s2'),dy:-5,v:D.patstat_check.map(r=>r.patstat_share_pct)}],480,20,5,pct);
+p=card('Network equipment and handset makers lead','AI and communication, 2022 to August 2026, by symbols at first publication. With later symbols, PATSTAT counts 222 for Huawei',false,['Applicant','2022 to 2023','2024 to 2026*','Total'],D.applicants.map(r=>[r.applicant_group,r.y2022_2023,r.y2024_2026,r.applications]));
 bars(p,D.applicants.map(r=>({l:r.applicant_group,v:r.applications,tip:[[css('s1'),String(Math.round(r.applications)),'applications'],[null,String(Math.round(r.y2022_2023||0)),'in 2022 to 2023'],[null,String(Math.round(r.y2024_2026||0)),'in 2024 to 2026*']]})),480,104,[{k:'v',c:css('s1')}],240,v=>Math.round(v));
 const CN={US:'United States',KR:'South Korea',SE:'Sweden',FI:'Finland',CN:'China',DE:'Germany',JP:'Japan',FR:'France',GB:'United Kingdom',IN:'India'};
 p=card('Sweden and Finland specialise, Germany does not','Share by country of the applicant, 2022 to August 2026',false,['Country','AI and communication','All AI'],D.countries.map(r=>[CN[r.country]||r.country,pct(r.telecom_ai_pct),pct(r.all_ai_pct)]));

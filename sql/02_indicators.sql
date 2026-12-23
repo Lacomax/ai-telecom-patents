@@ -6,6 +6,16 @@ SELECT a.publn_year, any_value(p.n_all) AS all_applications, count(*) AS ai_appl
 FROM applications a JOIN all_publications p USING (publn_year)
 GROUP BY 1 ORDER BY 1;
 
+-- name: patstat_check
+-- Same definitions in PATSTAT Global. PATSTAT also holds AI symbols that were
+-- added after the first publication, so its counts are higher.
+SELECT p.publn_year, count(*) AS open_ai, count(*) FILTER (is_telecom) AS open_telecom,
+       any_value(p.ai_applications) AS patstat_ai, any_value(p.ai_telecom) AS patstat_telecom,
+       round(100.0 * count(*) FILTER (is_telecom) / count(*), 1) AS open_share_pct,
+       round(100.0 * any_value(p.ai_telecom) / any_value(p.ai_applications), 1) AS patstat_share_pct
+FROM applications a JOIN read_csv('data/patstat_yearly.csv') p ON p.publn_year = a.publn_year
+GROUP BY 1 ORDER BY 1;
+
 -- name: same_period
 SELECT publn_year, count(*) AS ai_applications, count(*) FILTER (is_telecom) AS ai_telecom
 FROM applications, params

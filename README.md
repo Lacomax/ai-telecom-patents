@@ -15,7 +15,8 @@ Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the int
 - **544 AI applications in communication were published in 2025, against 28 in 2015.**
   January to August 2026 is 27% above the same months of 2025 (467 against 368).
 - **Communication lost weight inside AI and won it back:** 13.0% of AI applications in
-  2015, 7.8% in 2022, 15.2% in 2026 (to August).
+  2015, 7.8% in 2022, 15.2% in 2026 (to August). PATSTAT confirms the turn with a smaller
+  dip, see the cross-check below.
 - **AI is used more and more to run the network:** network management and monitoring
   went from 19% of these applications in 2022 to 38% in 2026.
 - **Sweden and Finland specialise:** together 20% of AI in communication, but 5% of all
@@ -53,8 +54,29 @@ Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the int
 
 ## Cross-check with PATSTAT
 
-[`patstat/`](patstat) holds the same questions as SQL for PATSTAT Global, the EPO's
-statistical database. **They have not been run yet.**
+I ran the same questions on PATSTAT Global, the EPO's statistical database
+([`patstat/`](patstat)), and compared the results application by application.
+
+| | This study | PATSTAT |
+|---|---|---|
+| AI applications, January 2015 to August 2026 | 22,983 | 26,933 |
+| Share of communication, 2015 | 13.0% | 13.4% |
+| Share of communication, 2022 | 7.8% | 11.3% |
+| Share of communication, 2025 | 13.4% | 17.1% |
+
+- **The shape is confirmed, the size of the dip is not.** Both sources show the low point
+  in 2022 and the recovery, but in PATSTAT the fall is smaller.
+- **99.6% of the applications found here are in PATSTAT too.** The other 88 are all from 2026.
+- **PATSTAT has 4,038 more.** This study reads the symbols of the first publication; PATSTAT
+  also holds later ones. Of the extra applications, 74% have a supplementary European search
+  report (A4) and another 16% are granted, two moments when the classification is revised.
+  For the remaining 10% I have no explanation.
+- **It changes the ranking.** International applications are affected most. Huawei has 64
+  applications here and 222 in PATSTAT, among the three largest with Ericsson and Samsung. Vivo, ZTE and
+  Oppo are also undercounted here.
+- **Which one to use?** First-publication symbols treat every year alike, so they suit
+  comparisons with the latest months. PATSTAT is more complete, but its recent years will
+  still grow. The 27% rise in 2026 can therefore not be confirmed with PATSTAT yet.
 
 ## Run it
 
@@ -69,5 +91,6 @@ python -m patent_demo.names
 ## Source and licence
 
 Data: Linked open EP data, European Patent Office, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-read on 23 December 2026, filtered and aggregated. Private project, not a publication of the EPO.
+read on 23 December 2026, filtered and aggregated. Yearly totals for the cross-check: PATSTAT Global,
+European Patent Office, own query. Private project, not a publication of the EPO.
 Code: MIT, see [LICENSE](LICENSE).

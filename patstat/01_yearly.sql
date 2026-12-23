@@ -1,6 +1,6 @@
 -- PATSTAT Global, yearly count of EP applications in AI and communication.
--- NOT RUN YET. Written from the PATSTAT data catalog, to be run on the EPO's
--- Technology Intelligence Platform and compared with reports/yearly.csv.
+-- Run on the EPO's Technology Intelligence Platform on 23 December 2026;
+-- result in data/patstat_yearly.csv, compared with reports/yearly.csv.
 WITH first_publication AS (
   SELECT p.appln_id, MIN(p.publn_date) AS publn_date
   FROM tls211_pat_publn p
