@@ -31,3 +31,24 @@ FROM read_csv('data/applicants.csv', all_varchar = true);
 CREATE OR REPLACE TABLE grants AS
 SELECT appln_id, CAST(grant_date AS DATE) AS grant_date
 FROM read_csv('data/grants.csv', all_varchar = true);
+
+-- Totals from PATSTAT Global and the EP Register (patstat/patstat_manager.ipynb),
+-- for all EP applications published January 2015 to August 2026.
+CREATE OR REPLACE TABLE patstat_totals AS SELECT * FROM read_csv('data/patstat_manager.csv');
+
+CREATE OR REPLACE TABLE register_status AS
+SELECT publn_year, ai, telecom, CAST(value AS INTEGER) AS n, CAST(item AS INTEGER) AS status,
+       CASE WHEN ai = 1 AND telecom = 1 THEN 'AI and communication'
+            WHEN ai = 1 THEN 'Other AI'
+            WHEN telecom = 1 THEN 'Communication without AI'
+            ELSE 'All other fields' END AS field,
+       CASE WHEN CAST(item AS INTEGER) IN (12, 14, 15, 16) THEN 'pending'
+            WHEN CAST(item AS INTEGER) IN (9, 10) THEN 'withdrawn'
+            WHEN CAST(item AS INTEGER) = 11 THEN 'refused'
+            WHEN CAST(item AS INTEGER) BETWEEN 1 AND 8 THEN 'granted' END AS outcome
+FROM patstat_totals WHERE question = 'status';
+
+-- Member states of the European Patent Convention.
+CREATE OR REPLACE TABLE epc AS SELECT unnest(['AL','AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES',
+  'FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MC','MD','ME','MK','MT','NL','NO',
+  'PL','PT','RO','RS','SE','SI','SK','SM','TR']) AS country;

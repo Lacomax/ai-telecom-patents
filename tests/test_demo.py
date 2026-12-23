@@ -89,3 +89,19 @@ def test_both_sources_have_the_low_point_in_2022(results):
     for src in ("open", "patstat"):
         low = min(results["patstat_check"], key=lambda r: r[f"{src}_telecom"] / r[f"{src}_ai"])
         assert low["publn_year"] == 2022
+
+
+def test_every_register_status_has_an_outcome(con):
+    assert con.execute("SELECT count(*) FROM register_status WHERE outcome IS NULL AND status IS NOT NULL").fetchone()[0] == 0
+
+
+def test_register_totals_match_the_yearly_check(con):
+    rows = con.execute("""SELECT r.publn_year, sum(r.n), any_value(y.ai_applications)
+                          FROM register_status r JOIN read_csv('data/patstat_yearly.csv') y USING (publn_year)
+                          WHERE r.ai = 1 GROUP BY 1""").fetchall()
+    assert len(rows) == 12 and all(a == b for _, a, b in rows)
+
+
+def test_outcomes_add_up_to_100(results):
+    for r in results["outcomes"]:
+        assert abs(r["granted_pct"] + r["refused_pct"] + r["withdrawn_pct"] - 100) < 0.2

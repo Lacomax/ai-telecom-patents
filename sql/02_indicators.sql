@@ -31,10 +31,10 @@ WHERE is_telecom AND publn_year >= 2022 AND applicant_group <> 'Other applicants
 GROUP BY 1 ORDER BY 2 DESC LIMIT 12;
 
 -- name: countries
-SELECT country, round(100.0 * sum(weight) FILTER (is_telecom) / sum(sum(weight) FILTER (is_telecom)) OVER (), 1) AS telecom_ai_pct,
-       round(100.0 * sum(weight) / sum(sum(weight)) OVER (), 1) AS all_ai_pct
-FROM applications JOIN applicants USING (appln_id)
-WHERE publn_year >= 2022
+SELECT item AS country,
+       round(100.0 * sum(value) FILTER (telecom = 1) / sum(sum(value) FILTER (telecom = 1)) OVER (), 1) AS telecom_ai_pct,
+       round(100.0 * sum(value) / sum(sum(value)) OVER (), 1) AS all_ai_pct
+FROM patstat_totals WHERE question = 'country' AND publn_year >= 2022
 GROUP BY 1 ORDER BY 2 DESC NULLS LAST LIMIT 10;
 
 -- name: topics
@@ -59,3 +59,37 @@ SELECT publn_year, count(*) AS applications, count(grant_date) AS granted,
        round(median(date_diff('month', publn_date, grant_date)), 0) AS median_months_to_grant
 FROM applications LEFT JOIN grants USING (appln_id)
 WHERE is_telecom GROUP BY 1 ORDER BY 1;
+
+-- name: outcomes
+-- Published 2015 to 2019: at least 95% of each field is decided or closed.
+SELECT field, sum(n) AS applications,
+       round(100.0 * sum(n) FILTER (outcome = 'granted') / sum(n) FILTER (outcome <> 'pending'), 1) AS granted_pct,
+       round(100.0 * sum(n) FILTER (outcome = 'refused') / sum(n) FILTER (outcome <> 'pending'), 1) AS refused_pct,
+       round(100.0 * sum(n) FILTER (outcome = 'withdrawn') / sum(n) FILTER (outcome <> 'pending'), 1) AS withdrawn_pct,
+       round(100.0 * sum(n) FILTER (outcome = 'pending') / sum(n), 1) AS pending_pct
+FROM register_status WHERE publn_year <= 2019 GROUP BY 1 ORDER BY refused_pct DESC;
+
+-- name: pending
+SELECT ai, sum(n) FILTER (outcome = 'pending') AS pending,
+       sum(n) FILTER (status IN (15, 16)) AS examination_not_started,
+       sum(n) FILTER (publn_year = 2020) AS published_2020,
+       sum(n) FILTER (publn_year = 2025) AS published_2025
+FROM register_status GROUP BY 1 ORDER BY 1 DESC;
+
+-- name: speed
+-- Three full years of observation end with the applications published in 2022.
+SELECT g.publn_year, s.field, round(100.0 * any_value(g.value) / sum(s.n), 1) AS granted_36m_pct
+FROM patstat_totals g JOIN register_status s USING (publn_year, ai, telecom)
+WHERE g.question = 'granted_36m' AND g.publn_year BETWEEN 2017 AND 2022
+GROUP BY ALL ORDER BY s.field, g.publn_year;
+
+-- name: regions
+-- AI and communication. 2026 is left out: its later symbols are still missing.
+SELECT publn_year,
+       round(100.0 * sum(value) FILTER (item IN ('SE', 'FI')) / sum(value), 1) AS sweden_finland,
+       round(100.0 * sum(value) FILTER (item IN (SELECT country FROM epc) AND item NOT IN ('SE', 'FI')) / sum(value), 1) AS rest_of_europe,
+       round(100.0 * sum(value) FILTER (item = 'CN') / sum(value), 1) AS china,
+       round(100.0 * sum(value) FILTER (item = 'KR') / sum(value), 1) AS south_korea,
+       round(100.0 * sum(value) FILTER (item = 'US') / sum(value), 1) AS united_states
+FROM patstat_totals WHERE question = 'country' AND telecom = 1 AND publn_year BETWEEN 2019 AND 2025
+GROUP BY 1 ORDER BY 1;

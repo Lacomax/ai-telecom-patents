@@ -3,24 +3,37 @@
 A small, complete patent analysis: from the EPO's open data to indicators in SQL
 and an interactive dashboard, regenerated with two commands.
 
-**Question.** How much of the artificial intelligence that reaches the European
-Patent Office is about communication technology, who files it and what is it for?
+**Question.** What does the growth of artificial intelligence mean for the European Patent
+Office, and what should a manager decide? The detail looks at one field: communication technology.
 
 ![Dashboard](reports/dashboard.png)
 
 Open [`reports/dashboard.html`](reports/dashboard.html) in a browser for the interactive version.
 
-## Findings
+## What needs a decision
 
-- **544 AI applications in communication were published in 2025, against 28 in 2015.**
-  January to August 2026 is 27% above the same months of 2025 (467 against 368).
+| Finding | Evidence | Decision |
+|---|---|---|
+| **AI applications are often refused** | Outside communication 19.9% of the decided ones, against 3.3% in all other fields (published 2015 to 2019) | Clearer guidance for applicants; check a sample of refusals |
+| **AI needs specialists** | 2.3 times as many applications as in 2020, other fields +8%; 14,296 pending, but only 2.3% of all pending cases | Train examiners who already know the technical field |
+| **Part of the AI work is not visible at the start** | 15% had no AI symbol at first publication | Test an automatic AI check when applications arrive |
+| **Europe depends on two countries** | In AI and communication, Europe without Sweden and Finland fell from 15% (2019) to 10% (2025); China rose from 4% to 19% | Follow it every year, study the causes |
+
+**Not only an AI problem:** fewer applications are granted within three years in other fields too.
+The dashboard also has a calculation of the examiners needed. Its closing rate is an example
+value, not an EPO figure.
+
+## Detail: AI in communication
+
+- **544 applications were published in 2025, against 28 in 2015.** January to August 2026 is
+  27% above the same months of 2025 (467 against 368).
 - **Communication lost weight inside AI and won it back:** 13.0% of AI applications in
   2015, 7.8% in 2022, 15.2% in 2026 (to August). PATSTAT confirms the turn with a smaller
   dip, see the cross-check below.
 - **AI is used more and more to run the network:** network management and monitoring
   went from 19% of these applications in 2022 to 38% in 2026.
-- **Sweden and Finland specialise:** together 20% of AI in communication, but 5% of all
-  AI. Germany is the opposite: 4% against 10%.
+- **Sweden and Finland specialise:** together 15% of AI in communication, but 5% of all
+  AI (PATSTAT, from 2022). Germany is the opposite: 3% against 8%.
 
 ## How it works
 
@@ -71,6 +84,7 @@ I ran the same questions on PATSTAT Global, the EPO's statistical database
   also holds later ones. Of the extra applications, 74% have a supplementary European search
   report (A4) and another 16% are granted, two moments when the classification is revised.
   For the remaining 10% I have no explanation.
+  Among international applications with an A4, 31% had no AI symbol at first publication.
 - **It changes the ranking.** International applications are affected most. Huawei has 64
   applications here and 222 in PATSTAT, among the three largest with Ericsson and Samsung. Vivo, ZTE and
   Oppo are also undercounted here.
@@ -91,6 +105,6 @@ python -m patent_demo.names
 ## Source and licence
 
 Data: Linked open EP data, European Patent Office, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-read on 23 December 2026, filtered and aggregated. Yearly totals for the cross-check: PATSTAT Global,
-European Patent Office, own query. Private project, not a publication of the EPO.
+read on 23 December 2026, filtered and aggregated. Totals per year, status and country: PATSTAT Global
+and EP Register, European Patent Office, own queries. Private project, not a publication of the EPO.
 Code: MIT, see [LICENSE](LICENSE).
