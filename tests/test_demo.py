@@ -1,0 +1,78 @@
+import csv
+from pathlib import Path
+
+import pytest
+
+from patent_demo import indicators, names
+from patent_demo.extract import AI_GROUPS
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture(scope="module")
+def con():
+    return indicators.connect()
+
+
+@pytest.fixture(scope="module")
+def results(con):
+    return indicators.run(con)
+
+
+def test_applications_are_unique(con):
+    assert con.execute("SELECT count(*) - count(DISTINCT appln_id) FROM applications").fetchone()[0] == 0
+
+
+def test_weights_add_up_to_one_per_application(con):
+    bad = con.execute("""SELECT count(*) FROM (SELECT appln_id FROM applicants
+                         GROUP BY 1 HAVING abs(sum(weight) - 1) > 1e-9)""").fetchone()[0]
+    assert bad == 0
+
+
+def test_every_application_has_an_ai_symbol(con):
+    allowed = "', '".join("G06N" + g for g in AI_GROUPS)
+    n = con.execute(f"""SELECT count(*) FROM applications a WHERE NOT EXISTS (SELECT 1 FROM ipc i
+                        WHERE i.appln_id = a.appln_id AND i.ipc_symbol IN ('{allowed}'))""").fetchone()[0]
+    assert n == 0
+
+
+def test_no_quantum_only_applications():
+    assert not any(g.startswith("10-") for g in AI_GROUPS)
+
+
+def test_study_stops_before_the_ipc_gap(con):
+    assert str(con.execute("SELECT max(publn_date) FROM applications").fetchone()[0]) <= "2026-08-31"
+
+
+def test_telecom_is_part_of_ai_and_ai_of_all(results):
+    for r in results["yearly"]:
+        assert 0 < r["ai_telecom"] <= r["ai_applications"] <= r["all_applications"]
+
+
+def test_no_grant_before_publication(con):
+    n = con.execute("""SELECT count(*) FROM applications JOIN grants USING (appln_id)
+                       WHERE grant_date < publn_date""").fetchone()[0]
+    assert n == 0
+
+
+@pytest.mark.parametrize("raw, group", [
+    ("Telefonaktiebolaget LM Ericsson  (publ)", "Ericsson"),
+    ("NOKIA SOLUTIONS AND NETWORKS OY", "Nokia"),
+    ("Guangdong Oppo Mobile Telecommunications\nCorp., Ltd.", "Oppo"),
+    ("Siemens Healthineers AG", names.OTHER),
+    ("Müller, Anna", names.OTHER),
+])
+def test_harmonise(raw, group):
+    assert names.harmonise(raw) == group
+
+
+def test_published_table_has_only_known_groups():
+    allowed = {g for _, g in names.RULES} | {names.OTHER}
+    with open(ROOT / "data/applicants.csv", encoding="utf-8", newline="") as f:
+        assert {r["applicant_group"] for r in csv.DictReader(f)} <= allowed
+
+
+def test_reports_match_the_data(results):
+    with open(ROOT / "reports/yearly.csv", encoding="utf-8", newline="") as f:
+        stored = list(csv.DictReader(f))
+    assert [{k: str(v) for k, v in r.items()} for r in results["yearly"]] == stored
