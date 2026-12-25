@@ -5,61 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI at the EPO: four questions behind the growth</title>
 <style>
-:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.1);--s1:#257de0;--s2:#f47230;--s3:#00b894}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--border:rgba(255,255,255,.1);--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--grid:#e7e7e7;--axis:#c2c2c2;--border:rgba(11,11,11,.12);--s1:#257de0;--s2:#d95a12;--s3:#00876c}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--grid:#303030;--axis:#525252;--border:rgba(255,255,255,.12);--s1:#338ced;--s2:#e76624;--s3:#00a888}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:0 auto;padding:32px 16px 48px}
-h1{font-size:28px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
-h2{font-size:17px;line-height:1.3;margin:0 0 2px;text-wrap:balance}
-p{margin:0 0 12px;max-width:70ch}
-.sub{color:var(--ink2);font-size:13px;margin:0 0 12px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 16px}
-.tile,.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;min-width:0}
-.tile b{display:block;font-size:30px;line-height:1.2;font-weight:600}
-.tile span{color:var(--ink2);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+::selection{background:var(--s1);color:#fff}
+:focus-visible{outline:2px solid var(--s1);outline-offset:3px;border-radius:4px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1112px;margin:0 auto;padding:40px 16px 56px}
+h1{font-size:32px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2,h3{font-size:17px;line-height:1.3;margin:0 0 4px;text-wrap:balance}
+h2.part{font-size:24px;margin:56px 0 4px}
+p{margin:0 0 12px;max-width:72ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:2px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.panel,.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;min-width:0}
+.panel{padding:0 24px;margin:28px 0 16px}
+.finding{display:grid;grid-template-columns:3fr 5fr 4fr;gap:8px 32px;padding:24px 0}
+.finding+.finding{border-top:1px solid var(--grid)}
+.finding h2{font-size:19px}
+.finding p{margin:0;font-size:15px}
+.finding .n{display:block;font-size:26px;line-height:1.1;font-weight:600;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.finding .do b{display:block;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-block:20px}
+.tile b{display:block;font-size:26px;line-height:1.2;font-weight:600;margin-bottom:2px}
+.tile span{color:var(--ink2);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:20px}
 .wide{grid-column:1/-1}
-svg{display:block;width:100%;height:auto;overflow:visible}
-svg text{font-size:12px;fill:var(--ink2)}
-svg text.v{fill:var(--ink);font-variant-numeric:tabular-nums}
-.hit{fill:transparent;outline:none}
-.hit:focus-visible{stroke:var(--ink);stroke-width:1.5}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px;font-size:13px;color:var(--ink2)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.legend i.l{height:3px;border-radius:2px;vertical-align:4px}
-details{margin-top:12px;font-size:13px}
-summary{cursor:pointer;color:var(--ink2)}
+.wide .sub{max-width:110ch}
+.plot{min-width:0}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart text{font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+svg.chart text.v{fill:var(--ink)}
+.hit{fill:transparent}
+.hit.on{fill:var(--ink);fill-opacity:.05}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;align-content:start;font-size:13px;color:var(--ink2)}
+.legend:not(:empty){margin-bottom:12px}
+.legend svg{width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+details{margin-top:8px;font-size:13px;min-width:0}
+summary{cursor:pointer;color:var(--ink2);padding:8px 0;width:max-content}
+summary:hover{color:var(--ink)}
+details[open] .less,details:not([open]) .more{display:inline}
+.less,.more{display:none}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
-th,td{padding:4px 12px 4px 0;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
+table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 0 6px 16px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
 th{color:var(--ink2);font-weight:500}
-#tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:8px 10px;font-size:13px;display:none;z-index:2;max-width:260px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);padding:8px 10px;font-size:13px;visibility:hidden;left:0;top:0;z-index:2;max-width:260px}
 #tip div b{margin-right:6px}
 #tip .k{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:4px}
-footer{margin-top:24px;color:var(--ink2);font-size:13px}
-.alerts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0 16px}
-.alert b.n{display:block;font-size:30px;line-height:1.2;font-weight:600}
-.alert h2{margin:0 0 8px}.alert p{margin:0 0 8px;font-size:14px}
-.alert .do{border-top:1px solid var(--grid);padding-top:8px;margin:12px 0 0}
-.part{font-size:20px;margin:40px 0 4px}
-@media (max-width:720px){.alerts{grid-template-columns:1fr}.tiles,.grid{grid-template-columns:1fr}h1{font-size:24px}}
+footer{margin-top:32px;color:var(--ink2);font-size:14px}
+@media (max-width:760px){main{padding-top:28px}h1{font-size:26px}h2.part{font-size:21px;margin-top:44px}.grid,.tiles{grid-template-columns:minmax(0,1fr)}.tiles{gap:16px}.panel{padding-inline:16px}.card{padding:16px}.finding{grid-template-columns:1fr;gap:10px;padding:20px 0}summary{padding:12px 0}}
+@media print{body{font-size:11pt}main{max-width:none;padding:0}.card,.finding,.tiles{break-inside:avoid}details:not([open]){display:none}#tip{display:none}}
 </style>
 </head>
 <body>
 <main>
 <h1>AI at the European Patent Office: four questions behind the growth</h1>
 <p>Four findings that need an explanation, one that is not only about AI, and the detail behind them. European patent applications published January 2015 to August 2026.</p>
-<section class="alerts" id="alerts"></section>
-<section class="grid" id="decide"></section>
+<section class="panel" id="alerts" aria-label="Four findings"></section>
+<section class="grid" id="decide" aria-label="Charts behind the findings"></section>
 <h2 class="part">Detail: AI in communication technology</h2>
 <p class="sub">Symbols of the first publication, from linked open EP data, unless PATSTAT is named</p>
-<section class="tiles" id="tiles"></section>
-<section class="grid" id="cards"></section>
+<section class="panel tiles" id="tiles" aria-label="Key figures"></section>
+<section class="grid" id="cards" aria-label="Charts in detail"></section>
 <footer>
 <p><b>Definitions.</b> AI means IPC group G06N without quantum computing (G06N 10). It covers the core of AI, not every use of it. Communication means IPC subclasses H04B, H04J, H04L, H04M, H04Q and H04W. An application counts once, on its first publication (A1 or A2), with the symbols of that day. Applicants and countries are counted fractionally. Software means IPC subclasses G06F, G06K, G06Q, G06T and G06V, without AI. Europe means the 40 member states of the European Patent Organisation.</p>
-<p><b>Source.</b> Linked open EP data, European Patent Office, CC BY 4.0, read on 23 December 2026. PATSTAT Global and EP Register, run on the EPO's Technology Intelligence Platform on the same day. Own processing. This product contains data sourced from EPO PATSTAT data, © European Patent Organisation, <a href="https://www.epo.org" style="color:inherit">www.epo.org</a>. The open data holds no IPC symbols for publications after 9 September 2026, so 2026 ends in August. This is a private project and not a publication of the EPO.</p>
+<p><b>Source.</b> Linked open EP data, European Patent Office, CC BY 4.0, read on 23 December 2026. PATSTAT Global and EP Register, run on the EPO's Technology Intelligence Platform on the same day. Own processing. This product contains data sourced from EPO PATSTAT data, © European Patent Organisation, <a href="https://www.epo.org">www.epo.org</a>. The open data holds no IPC symbols for publications after 9 September 2026, so 2026 ends in August. This is a private project and not a publication of the EPO.</p>
 </footer>
 </main>
 <div id="tip" role="status"></div>
@@ -69,88 +83,103 @@ const NS='http://www.w3.org/2000/svg',css=n=>`var(--${n})`;
 const el=(t,a={},x)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
 const S=(p,t,a={},x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e};
 const tip=document.getElementById('tip');
-function hover(h,title,rows){
-  const show=(x,y)=>{tip.replaceChildren(el('div',{style:'color:var(--ink2)'},title));
-    for(const [c,v,n] of rows){const d=el('div');if(c)d.append(el('span',{class:'k',style:`background:${c}`}));d.append(el('b',{},v),document.createTextNode(n));tip.append(d)}
-    tip.style.display='block';const b=tip.getBoundingClientRect();
-    tip.style.left=Math.max(8,Math.min(x+14,innerWidth-b.width-8))+'px';tip.style.top=Math.max(8,Math.min(y+14,innerHeight-b.height-8))+'px'};
-  const hide=()=>tip.style.display='none';
-  h.setAttribute('tabindex','0');h.setAttribute('aria-label',title+': '+rows.map(r=>r[1]+' '+r[2]).join(', '));
-  h.addEventListener('pointermove',e=>show(e.clientX,e.clientY));h.addEventListener('pointerleave',hide);
-  h.addEventListener('focus',()=>{const b=h.getBoundingClientRect();show(b.left+b.width/2,b.top)});h.addEventListener('blur',hide)}
-function card(title,sub,wide,heads,rows){const c=el('article',{class:'card'+(wide?' wide':'')});c.append(el('h2',{},title),el('p',{class:'sub'},sub));
-  const plot=el('div');c.append(plot);const d=el('details');d.append(el('summary',{},'Show table'));const s=el('div',{class:'scroll'}),t=el('table'),hr=el('tr');
-  heads.forEach(h=>hr.append(el('th',{scope:'col'},h)));t.append(hr);rows.forEach(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',{},v??'0')));t.append(tr)});
+let active=null;
+const hide=()=>{tip.style.visibility='hidden';if(active){active.off();active=null}};
+function show(it,x,y){if(active!==it){hide();active=it;it.on();
+    tip.replaceChildren(el('div',{style:'color:var(--ink2)'},it.title));
+    for(const [c,v,n] of it.rows){const d=el('div');if(c)d.append(el('span',{class:'k',style:`background:${c}`}));d.append(el('b',{},v),document.createTextNode(n));tip.append(d)}}
+  const b=tip.getBoundingClientRect(),left=x+14+b.width>innerWidth-8?x-b.width-14:x+14;
+  tip.style.left=Math.max(8,left)+'px';tip.style.top=Math.max(8,Math.min(y+14,innerHeight-b.height-8))+'px';tip.style.visibility='visible'}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.hit'))hide()});
+addEventListener('scroll',hide,{passive:true});
+// Every chart is drawn at its real width, so its text keeps its size on a phone, and again when the width changes.
+// One tab stop per chart; the arrow keys move through its values.
+function chart(p,draw){const s=S(p,'svg',{class:'chart',tabindex:0,role:'group','aria-roledescription':'chart','aria-label':p.dataset.title+'. Arrow keys read the values, the table below has all of them'});
+  let w=0,items=[],cur=-1;
+  const paint=()=>{const n=Math.round(p.clientWidth);if(!n||n===w)return;w=n;hide();cur=-1;s.replaceChildren();items=[];
+    draw(s,w,(a,title,rows,on,off)=>{const h=S(s,'rect',{class:'hit',...a}),it={h,title,rows,on:()=>{h.classList.add('on');on&&on()},off:()=>{h.classList.remove('on');off&&off()}};items.push(it);
+      for(const ev of ['pointerdown','pointermove'])h.addEventListener(ev,e=>show(it,e.clientX,e.clientY));
+      h.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()})})};
+  s.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(e.key==='Escape')hide();if(!d)return;e.preventDefault();
+    cur=cur<0?(d>0?0:items.length-1):Math.max(0,Math.min(items.length-1,cur+d));const b=items[cur].h.getBoundingClientRect();show(items[cur],b.left+b.width/2,b.top+b.height/3)});
+  s.addEventListener('blur',()=>{hide();cur=-1});
+  paint();new ResizeObserver(paint).observe(p)}
+function card(title,sub,wide,heads,rows){const c=el('article',{class:'card'+(wide?' wide':'')});c.append(el(BOX==='cards'?'h3':'h2',{},title),el('p',{class:'sub'},sub),el('div',{class:'legend'}));
+  const plot=el('div',{class:'plot','data-title':title});c.append(plot);const d=el('details'),m=el('summary');m.append(el('span',{class:'more'},'Show table'),el('span',{class:'less'},'Hide table'));d.append(m);const s=el('div',{class:'scroll'}),t=el('table'),hr=el('tr');
+  heads.forEach(h=>hr.append(el('th',{scope:'col'},h)));t.append(hr);rows.forEach(r=>{const tr=el('tr');r.forEach((v,i)=>tr.append(i?el('td',{},v??'0'):el('th',{scope:'row',style:'color:inherit;font-weight:400'},v)));t.append(tr)});
   s.append(t);d.append(s);c.append(d);document.getElementById(BOX).append(c);return plot}
-function legend(p,items,line){const l=el('div',{class:'legend'});items.forEach(([c,n])=>{const s=el('span');s.append(el('i',{style:`background:${c}`,class:line?'l':''}),document.createTextNode(n));l.append(s)});p.append(l)}
+// Lines end in a different shape each, so they can be told apart without colour.
+const mark=(p,i,x,y,c)=>S(p,'path',{d:[`M${x-4.5},${y}a4.5,4.5 0 1 0 9,0a4.5,4.5 0 1 0 -9,0`,`M${x-4},${y-4}h8v8h-8Z`,`M${x},${y-5.5}l5.5,5.5l-5.5,5.5l-5.5,-5.5Z`][i],fill:c});
+function legend(p,items,line){const l=p.previousSibling;items.forEach(([c,n],i)=>{const s=el('span'),g=S(s,'svg',{viewBox:'0 0 12 12','aria-hidden':'true'});line?mark(g,i,6,6,c):S(g,'rect',{width:12,height:12,rx:3,fill:c});s.append(document.createTextNode(n));l.append(s)})}
 const yr=y=>y===2026?'2026*':String(y);
 const topBar=(x,y,w,h)=>{const r=Math.min(4,h);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`};
 const right=(x,y,w,h)=>{const r=Math.min(4,w);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
-function frame(p,W,H,max,step,fmt){const s=S(p,'svg',{viewBox:`0 0 ${W} ${H}`,role:'group'}),L=38,B=24,T=16;
+function frame(s,W,H,max,step,fmt){s.setAttribute('viewBox',`0 0 ${W} ${H}`);const L=38,B=24,T=16;
   const y=v=>H-B-(H-B-T)*v/max;for(let v=0;v<=max;v+=step){S(s,'line',{x1:L,x2:W,y1:y(v),y2:y(v),stroke:css(v?'grid':'axis')});S(s,'text',{x:L-6,y:y(v)+4,'text-anchor':'end'},fmt(v))}
-  return{s,y,L,B,T,W,H}}
-function columns(p,rows,W,max,step,tips,lab,fmt=v=>v){const f=frame(p,W,240,max,step,fmt),b=(W-f.L)/rows.length;
-  rows.forEach((r,i)=>{const w=Math.min(24,b-8),x=f.L+b*i+(b-w)/2;S(f.s,'path',{d:topBar(x,f.y(r.v),w,f.y(0)-f.y(r.v)),fill:css('s1'),'fill-opacity':r.partial?.45:1});
-    S(f.s,'text',{x:x+w/2,y:236,'text-anchor':'middle'},r.l);if(lab(r))S(f.s,'text',{class:'v',x:x+w/2,y:f.y(r.v)-5,'text-anchor':'middle'},r.t);
-    hover(S(f.s,'rect',{class:'hit',x:f.L+b*i,y:f.T,width:b,height:240-f.T}),r.l,tips(r))})}
-function lines(p,xs,series,W,max,step,fmt){const f=frame(p,W,240,max,step,fmt),b=(W-f.L-56)/(xs.length-1),X=i=>f.L+10+b*i;
-  xs.forEach((x,i)=>{if(W>450||i%2===xs.length%2-1||xs.length<7||i===xs.length-1)S(f.s,'text',{x:X(i),y:236,'text-anchor':'middle'},yr(x))});
-  const c=S(f.s,'line',{y1:f.T,y2:f.y(0),stroke:css('axis'),visibility:'hidden'});
-  series.forEach(q=>{S(f.s,'path',{d:q.v.map((v,i)=>(i?'L':'M')+X(i)+','+f.y(v)).join(''),fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
-    const n=xs.length-1;S(f.s,'circle',{cx:X(n),cy:f.y(q.v[n]),r:4.5,fill:q.c,stroke:css('surface'),'stroke-width':2});S(f.s,'text',{class:'v',x:X(n)+9,y:f.y(q.v[n])+4+(q.dy||0)},fmt(q.v[n]))});
-  xs.forEach((x,i)=>{const h=S(f.s,'rect',{class:'hit',x:X(i)-b/2,y:f.T,width:b,height:240-f.T});hover(h,yr(x),series.map(q=>[q.c,fmt(q.v[i]),q.n]));
-    for(const e of ['pointerenter','focus'])h.addEventListener(e,()=>{c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible')});
-    for(const e of ['pointerleave','blur'])h.addEventListener(e,()=>c.setAttribute('visibility','hidden'))})}
-function bars(p,rows,W,L,series,max,fmt){const bh=series.length>1?12:16,rh=series.length>1?36:27,H=rows.length*rh,s=S(p,'svg',{viewBox:`0 0 ${W} ${H}`,role:'group'});
+  return{y,L,B,T}}
+const every=(i,n,b)=>(n-1-i)%Math.ceil(29/b)===0;
+function columns(p,rows,H,max,step,tips,lab,fmt=v=>v){chart(p,(s,W,hit)=>{const f=frame(s,W,H,max,step,fmt),b=(W-f.L)/rows.length;
+  rows.forEach((r,i)=>{const w=Math.min(28,b*.68),x=f.L+b*i+(b-w)/2;S(s,'path',{d:topBar(x,f.y(r.v),w,f.y(0)-f.y(r.v)),fill:css('s1'),'fill-opacity':r.partial?.45:1});
+    if(every(i,rows.length,b))S(s,'text',{x:x+w/2,y:H-4,'text-anchor':'middle'},r.l);if(lab(r))S(s,'text',{class:'v',x:x+w/2,y:f.y(r.v)-5,'text-anchor':'middle'},r.t);
+    hit({x:f.L+b*i,y:f.T,width:b,height:H-f.T},r.l,tips(r))})})}
+function lines(p,xs,series,H,max,step,fmt,val=fmt){chart(p,(s,W,hit)=>{const f=frame(s,W,H,max,step,fmt),n=xs.length-1,b=(W-f.L-66)/n,X=i=>f.L+14+b*i;
+  xs.forEach((x,i)=>{if(every(i,n+1,b))S(s,'text',{x:X(i),y:H-4,'text-anchor':'middle'},yr(x))});
+  const c=S(s,'line',{y1:f.T,y2:f.y(0),stroke:css('axis'),visibility:'hidden'});
+  let last=-99;const at=new Map([...series].sort((a,b)=>b.v[n]-a.v[n]).map(q=>[q,last=Math.max(f.y(q.v[n])+4,last+15)]));
+  series.forEach((q,k)=>{S(s,'path',{d:q.v.map((v,i)=>(i?'L':'M')+X(i)+','+f.y(v)).join(''),fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
+    mark(s,k,X(n),f.y(q.v[n]),q.c);S(s,'text',{class:'v',x:X(n)+10,y:at.get(q)},val(q.v[n]))});
+  xs.forEach((x,i)=>hit({x:X(i)-b/2,y:f.T,width:b,height:H-f.T-f.B},yr(x),series.map(q=>[q.c,val(q.v[i]),q.n]),
+    ()=>{c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible')},()=>c.setAttribute('visibility','hidden')))})}
+function bars(p,rows,rh,L,series,max,fmt){chart(p,(s,W,hit)=>{const bh=series.length>1?12:18,H=rows.length*rh;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   S(s,'line',{x1:L,x2:L,y1:0,y2:H,stroke:css('axis')});
   rows.forEach((r,i)=>{const h=series.length*bh+(series.length-1)*2,y0=i*rh+(rh-h)/2;S(s,'text',{x:L-8,y:i*rh+rh/2+4,'text-anchor':'end'},r.l);
     series.forEach((q,j)=>{const w=(W-L-44)*r[q.k]/max,y=y0+j*(bh+2);S(s,'path',{d:right(L,y,w,bh),fill:q.c});S(s,'text',{class:'v',x:L+w+6,y:y+bh/2+4},fmt(r[q.k]))});
-    hover(S(s,'rect',{class:'hit',x:0,y:i*rh,width:W,height:rh}),r.l,r.tip||series.map(q=>[q.c,fmt(r[q.k]),q.n]))})}
-const pct=v=>v+'%',nf=v=>Math.round(v).toLocaleString('en');
+    hit({x:0,y:i*rh,width:W,height:rh},r.l,r.tip||series.map(q=>[q.c,fmt(r[q.k]),q.n]))})})}
+const pct=v=>v+'%',p1=v=>(+(v??0)).toFixed(1)+'%',nf=v=>Math.round(v).toLocaleString('en');
 const ai=D.pending.find(r=>r.ai===1),no=D.pending.find(r=>r.ai===0),O=f=>D.outcomes.find(r=>r.field===f),RG=D.regions,OV=D.overlap[0],r0=RG[0],r1=RG.at(-1);
 const grow=(ai.published_2025/ai.published_2020).toFixed(1),growNo=Math.round(100*(no.published_2025/no.published_2020-1));
 [[`${Math.round(r0.rest_of_europe)}% → ${Math.round(r1.rest_of_europe)}%`,'Europe depends on two companies',`share of Europe without Sweden and Finland in AI and communication, ${r0.publn_year} to ${r1.publn_year}. In the same time China went from ${Math.round(r0.china)}% to ${Math.round(r1.china)}% and South Korea from ${Math.round(r0.south_korea)}% to ${Math.round(r1.south_korea)}%. Ericsson and Nokia hold ${Math.round(D.two_companies[0].ericsson_nokia_pct)}% of what Sweden and Finland file.`,'Why do other European countries file so little in this field, and is the gap still growing?'],
  [`×${grow}`,'AI grows much faster than other fields',`AI applications published in 2025 against 2020; all other fields grew ${growNo}%. ${nf(ai.pending)} AI applications are pending, and for ${Math.round(100*ai.examination_not_started/ai.pending)}% examination has not started (${Math.round(100*no.examination_not_started/no.pending)}% in other fields). They are only ${(100*ai.pending/(ai.pending+no.pending)).toFixed(1)}% of all pending cases.`,'Will there be enough AI knowledge in the technical fields where AI arrives?'],
  [Math.round(OV.missing_pct)+'%','Forecasts from published data miss part of AI',`of the AI applications in PATSTAT had no AI symbol in the open data of their first publication. Among international applications with a later search report it is ${Math.round(OV.missing_with_report_pct)}%. Anyone who counts on the publication day sees too little AI.`,'Do the internal forecasts have the same gap, and does it affect which team gets a case?'],
- [`${Math.round(O('AI elsewhere').refused_pct)}% / ${Math.round(O('Software elsewhere').refused_pct)}%`,'Refusals are a software question, not only an AI one',`of decided applications refused: AI against other software, both outside communication (published 2015 to 2019). In all other fields it is ${pct(O('All other fields').refused_pct)}. Inside communication both do much better: ${pct(O('AI in communication').refused_pct)} for AI, ${pct(O('Software in communication').refused_pct)} for other software.`,'Do software and AI succeed more often in communication because they solve a clearly technical problem?']]
- .forEach(([n,h,t,d])=>{const c=el('article',{class:'card alert'});c.append(el('h2',{},h),el('b',{class:'n'},n),el('p',{},t));const q=el('p',{class:'do'});q.append(el('b',{},'Question to check: '),document.createTextNode(d));c.append(q);document.getElementById('alerts').append(c)});
-let m=card('European strength rests on Sweden and Finland','Share of AI and communication by country of the applicant (PATSTAT)',false,['Year','Sweden and Finland','Rest of Europe','China','South Korea','United States'],RG.map(r=>[r.publn_year,...['sweden_finland','rest_of_europe','china','south_korea','united_states'].map(k=>pct(r[k]))]));
+ [`${Math.round(O('AI elsewhere').refused_pct)}% / ${Math.round(O('Software elsewhere').refused_pct)}%`,'Refusals are a software question, not only an AI one',`of decided applications refused: AI against other software, both outside communication (published 2015 to 2019). In all other fields it is ${p1(O('All other fields').refused_pct)}. Inside communication both do much better: ${p1(O('AI in communication').refused_pct)} for AI, ${p1(O('Software in communication').refused_pct)} for other software.`,'Do software and AI succeed more often in communication because they solve a clearly technical problem?']]
+ .forEach(([n,h,t,d])=>{const c=el('article',{class:'finding'}),e=el('p');e.append(el('b',{class:'n'},n),' ',document.createTextNode(t));c.append(el('h2',{},h),e);const q=el('p',{class:'do'});q.append(el('b',{},'Question to check: '),document.createTextNode(d));c.append(q);document.getElementById('alerts').append(c)});
+let m=card('European strength rests on Sweden and Finland','Share of AI and communication by country of the applicant (PATSTAT)',false,['Year','Sweden and Finland','Rest of Europe','China','South Korea','United States'],RG.map(r=>[r.publn_year,...['sweden_finland','rest_of_europe','china','south_korea','united_states'].map(k=>p1(r[k]))]));
 const RS=[['rest_of_europe','Rest of Europe','s1'],['china','China','s2'],['sweden_finland','Sweden and Finland','s3']];legend(m,RS.map(x=>[css(x[2]),x[1]]),true);
-lines(m,RG.map(r=>r.publn_year),RS.map(x=>({n:x[1],c:css(x[2]),v:RG.map(r=>r[x[0]])})),480,25,5,pct);
-m=card('AI is refused somewhat more often than other software','Share of decided applications that were refused. Published 2015 to 2019',false,['Field','Granted','Refused','Withdrawn'],D.outcomes.map(r=>[r.field,pct(r.granted_pct),pct(r.refused_pct),pct(r.withdrawn_pct)]));
-bars(m,D.outcomes.map(r=>({l:r.field,v:r.refused_pct,tip:[[css('s1'),pct(r.refused_pct),'refused'],[null,pct(r.granted_pct),'granted'],[null,pct(r.withdrawn_pct),'withdrawn']]})),480,164,[{k:'v',c:css('s1')}],22,pct);
+lines(m,RG.map(r=>r.publn_year),RS.map(x=>({n:x[1],c:css(x[2]),v:RG.map(r=>r[x[0]])})),260,25,5,pct,p1);
+m=card('AI is refused somewhat more often than other software','Share of decided applications that were refused. Published 2015 to 2019',false,['Field','Granted','Refused','Withdrawn'],D.outcomes.map(r=>[r.field,p1(r.granted_pct),p1(r.refused_pct),p1(r.withdrawn_pct)]));
+bars(m,D.outcomes.map(r=>({l:r.field,v:r.refused_pct,tip:[[css('s1'),p1(r.refused_pct),'refused'],[null,p1(r.granted_pct),'granted'],[null,p1(r.withdrawn_pct),'withdrawn']]})),50,164,[{k:'v',c:css('s1')}],22,p1);
 const SF=[['All other fields','s1'],['Communication without AI','s2'],['AI and communication','s3']],sx=[...new Set(D.speed.map(r=>r.publn_year))],sp=f=>D.speed.filter(r=>r.field===f).map(r=>r.granted_36m_pct);
-m=card('Not only an AI problem: grants have slowed down in other fields too',`Share of applications granted within three years, by year of first publication. AI outside communication was always slow: ${pct(sp('Other AI').at(-1))} in ${sx.at(-1)}. A solution only for AI would miss part of the cause`,true,['Year',...SF.map(x=>x[0]),'Other AI'],sx.map((y,i)=>[y,...SF.map(x=>pct(sp(x[0])[i])),pct(sp('Other AI')[i])]));
+m=card('Not only an AI problem: grants have slowed down in other fields too',`Share of applications granted within three years, by year of first publication. AI outside communication was always slow: ${p1(sp('Other AI').at(-1))} in ${sx.at(-1)}. A solution only for AI would miss part of the cause`,true,['Year',...SF.map(x=>x[0]),'Other AI'],sx.map((y,i)=>[y,...SF.map(x=>p1(sp(x[0])[i])),p1(sp('Other AI')[i])]));
 legend(m,SF.map(x=>[css(x[1]),x[0]]),true);
-lines(m,sx,SF.map(x=>({n:x[0],c:css(x[1]),v:sp(x[0]),dy:x[1]==='s1'?6:x[1]==='s2'?-4:0})),innerWidth<720?480:1000,60,20,pct);
+lines(m,sx,SF.map(x=>({n:x[0],c:css(x[1]),v:sp(x[0])})),280,60,20,pct,p1);
 BOX='cards';
 const Y=D.yearly,y25=Y.find(r=>r.publn_year===2025),[p25,p26]=D.same_period;
 const net=D.topics.filter(r=>r.topic.startsWith('Network')),n22=net[0],n26=net.at(-1);
 [[`${Math.round(100*(p26.ai_telecom/p25.ai_telecom-1))}%`,`more AI applications in communication, January to August 2026 against the same months of 2025 (${p26.ai_telecom} against ${p25.ai_telecom}). Not yet confirmed by PATSTAT`],
- [pct(Y.at(-1).telecom_share_pct),`of all AI applications concern communication in 2026*, after a low of ${pct(Math.min(...Y.map(r=>r.telecom_share_pct)))} in 2022`],
+ [p1(Y.at(-1).telecom_share_pct),`of all AI applications concern communication in 2026*, after a low of ${p1(Math.min(...Y.map(r=>r.telecom_share_pct)))} in 2022`],
  [pct(Math.round(n26.pct_of_telecom_ai)),`of them concern network management and monitoring, up from ${Math.round(n22.pct_of_telecom_ai)}% in 2022`]]
  .forEach(([b,t])=>{const d=el('div',{class:'tile'});d.append(el('b',{},b),el('span',{},t));document.getElementById('tiles').append(d)});
 let p=card('AI applications in communication grew almost twentyfold in ten years','EP applications in AI and communication, by year of first publication. * 2026: January to August',true,['Year','All EP applications','AI','AI and communication'],Y.map(r=>[yr(r.publn_year),r.all_applications.toLocaleString('en'),r.ai_applications.toLocaleString('en'),r.ai_telecom]));
-columns(p,Y.map(r=>({l:yr(r.publn_year),v:r.ai_telecom,t:r.ai_telecom,partial:r.publn_year===2026,ai:r.ai_applications})),innerWidth<720?480:1000,600,200,r=>[[css('s1'),String(r.v),'AI and communication'],[null,r.ai.toLocaleString('en'),'AI in total']],r=>[2015,2025].includes(+r.l)||r.partial);
+columns(p,Y.map(r=>({l:yr(r.publn_year),v:r.ai_telecom,t:r.ai_telecom,partial:r.publn_year===2026,ai:r.ai_applications})),280,600,200,r=>[[css('s1'),String(r.v),'AI and communication'],[null,r.ai.toLocaleString('en'),'AI in total']],r=>[2015,2025].includes(+r.l)||r.partial);
 p=card('AI as a whole keeps growing','AI applications per 1,000 EP applications published',false,['Year','Per 1,000'],Y.map(r=>[yr(r.publn_year),r.ai_per_1000]));
-lines(p,Y.map(r=>r.publn_year),[{n:'per 1,000 EP applications',c:css('s1'),v:Y.map(r=>r.ai_per_1000)}],480,30,10,v=>v);
-p=card('Communication lost weight until 2022 and won it back','Share of AI applications that also concern communication. PATSTAT adds AI codes given after the first publication, so its 2026 is not complete yet',false,['Year','At first publication','PATSTAT'],D.patstat_check.map(r=>[yr(r.publn_year),pct(r.open_share_pct),pct(r.patstat_share_pct)]));
+lines(p,Y.map(r=>r.publn_year),[{n:'per 1,000 EP applications',c:css('s1'),v:Y.map(r=>r.ai_per_1000)}],260,30,10,v=>v);
+p=card('Communication lost weight until 2022 and won it back','Share of AI applications that also concern communication. PATSTAT adds AI codes given after the first publication, so its 2026 is not complete yet',false,['Year','At first publication','PATSTAT'],D.patstat_check.map(r=>[yr(r.publn_year),p1(r.open_share_pct),p1(r.patstat_share_pct)]));
 legend(p,[[css('s1'),'At first publication (this study)'],[css('s2'),'PATSTAT Global']],true);
-lines(p,Y.map(r=>r.publn_year),[{n:'at first publication',c:css('s1'),dy:5,v:Y.map(r=>r.telecom_share_pct)},{n:'in PATSTAT',c:css('s2'),dy:-5,v:D.patstat_check.map(r=>r.patstat_share_pct)}],480,20,5,pct);
+lines(p,Y.map(r=>r.publn_year),[{n:'at first publication',c:css('s1'),v:Y.map(r=>r.telecom_share_pct)},{n:'in PATSTAT',c:css('s2'),v:D.patstat_check.map(r=>r.patstat_share_pct)}],260,20,5,pct,p1);
 p=card('Network equipment and handset makers lead','AI and communication, 2022 to August 2026, by symbols at first publication. With later symbols, PATSTAT counts 222 for Huawei',false,['Applicant','2022 to 2023','2024 to 2026*','Total'],D.applicants.map(r=>[r.applicant_group,r.y2022_2023,r.y2024_2026,r.applications]));
-bars(p,D.applicants.map(r=>({l:r.applicant_group,v:r.applications,tip:[[css('s1'),String(Math.round(r.applications)),'applications'],[null,String(Math.round(r.y2022_2023||0)),'in 2022 to 2023'],[null,String(Math.round(r.y2024_2026||0)),'in 2024 to 2026*']]})),480,104,[{k:'v',c:css('s1')}],240,v=>Math.round(v));
+bars(p,D.applicants.map(r=>({l:r.applicant_group,v:r.applications,tip:[[css('s1'),String(Math.round(r.applications)),'applications'],[null,String(Math.round(r.y2022_2023||0)),'in 2022 to 2023'],[null,String(Math.round(r.y2024_2026||0)),'in 2024 to 2026*']]})),28,104,[{k:'v',c:css('s1')}],240,v=>Math.round(v));
 const CN={US:'United States',KR:'South Korea',SE:'Sweden',FI:'Finland',CN:'China',DE:'Germany',JP:'Japan',FR:'France',GB:'United Kingdom',IN:'India'};
-p=card('Sweden and Finland specialise, Germany does not','Share by country of the applicant, 2022 to August 2026 (PATSTAT)',false,['Country','AI and communication','All AI'],D.countries.map(r=>[CN[r.country]||r.country,pct(r.telecom_ai_pct),pct(r.all_ai_pct)]));
+p=card('Sweden and Finland specialise, Germany does not','Share by country of the applicant, 2022 to August 2026 (PATSTAT)',false,['Country','AI and communication','All AI'],D.countries.map(r=>[CN[r.country]||r.country,p1(r.telecom_ai_pct),p1(r.all_ai_pct)]));
 legend(p,[[css('s1'),'AI and communication'],[css('s2'),'All AI']]);
-bars(p,D.countries.slice(0,8).map(r=>({l:CN[r.country]||r.country,a:r.telecom_ai_pct,b:r.all_ai_pct})),480,104,[{k:'a',c:css('s1'),n:'of AI and communication'},{k:'b',c:css('s2'),n:'of all AI'}],40,pct);
+bars(p,D.countries.slice(0,8).map(r=>({l:CN[r.country]||r.country,a:r.telecom_ai_pct,b:r.all_ai_pct})),42,104,[{k:'a',c:css('s1'),n:'of AI and communication'},{k:'b',c:css('s2'),n:'of all AI'}],40,p1);
 const T=['Network management and monitoring','Radio and signal transmission','Security'],xs=[...new Set(D.topics.map(r=>r.publn_year))],col=[css('s1'),css('s2'),css('s3')];
-p=card('AI is used more and more to run the network','Share of AI and communication applications by topic. One application can have several',false,['Topic',...xs.map(yr)],[...T,'Other communication'].map(t=>[t,...D.topics.filter(r=>r.topic===t).map(r=>pct(r.pct_of_telecom_ai))]));
+p=card('AI is used more and more to run the network','Share of AI and communication applications by topic. One application can have several',false,['Topic',...xs.map(yr)],[...T,'Other communication'].map(t=>[t,...D.topics.filter(r=>r.topic===t).map(r=>p1(r.pct_of_telecom_ai))]));
 legend(p,T.map((t,i)=>[col[i],t]),true);
-lines(p,xs,T.map((t,i)=>({n:t,c:col[i],v:D.topics.filter(r=>r.topic===t).map(r=>r.pct_of_telecom_ai)})),480,45,15,pct);
+lines(p,xs,T.map((t,i)=>({n:t,c:col[i],v:D.topics.filter(r=>r.topic===t).map(r=>r.pct_of_telecom_ai)})),260,45,15,pct,p1);
 const G=D.grants.filter(r=>r.publn_year<=2022);
 const old=D.grants.filter(r=>r.publn_year<=2020),sum=k=>old.reduce((a,r)=>a+r[k],0);
-p=card(`${Math.round(100*sum('granted')/sum('applications'))}% of the applications published up to 2020 are granted`,'AI and communication: share granted by December 2026, by year of first publication',false,['Year','Applications','Granted','Share'],D.grants.map(r=>[yr(r.publn_year),r.applications,r.granted,pct(r.granted_pct)]));
-columns(p,G.map(r=>({l:String(r.publn_year),v:r.granted_pct,t:pct(Math.round(r.granted_pct)),n:r.granted,a:r.applications})),480,80,20,r=>[[css('s1'),r.t,'granted'],[null,`${r.n} of ${r.a}`,'applications']],r=>['2015','2020','2022'].includes(r.l),pct);
+p=card(`${Math.round(100*sum('granted')/sum('applications'))}% of the applications published up to 2020 are granted`,'AI and communication: share granted by December 2026, by year of first publication',false,['Year','Applications','Granted','Share'],D.grants.map(r=>[yr(r.publn_year),r.applications,r.granted,p1(r.granted_pct)]));
+columns(p,G.map(r=>({l:String(r.publn_year),v:r.granted_pct,t:pct(Math.round(r.granted_pct)),n:r.granted,a:r.applications})),260,80,20,r=>[[css('s1'),r.t,'granted'],[null,`${r.n} of ${r.a}`,'applications']],r=>['2015','2020','2022'].includes(r.l),pct);
 </script>
 </body>
 </html>
